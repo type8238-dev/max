@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<meta name="theme-color" content="#100f0d" />
+<title>Максиму · от Егора</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Inter:wght@300;400;500;600&family=Lora:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+  html, body {
+    min-height:100%;
+    background:#100f0d;
+    color:#f4efe8;
+    font-family:'Inter', sans-serif;
+    overflow-x:hidden;
+    -webkit-font-smoothing:antialiased;
+    user-select:none;
+  }
+
+  body::before {
+    content:'';
+    position:fixed; inset:0;
+    z-index:0;
+    background:
+      radial-gradient(ellipse at 50% -10%, rgba(224,132,95,.16) 0%, transparent 55%),
+      radial-gradient(ellipse at 90% 85%, rgba(255,200,150,.07) 0%, transparent 50%),
+      linear-gradient(180deg, #161310 0%, #110f0d 55%, #0b0a09 100%);
+  }
+  body::after {
+    content:'';
+    position:fixed; inset:0;
+    z-index:1;
+    pointer-events:none;
+    opacity:.045;
+    background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  #dust {
+    position:fixed; inset:0;
+    pointer-events:none;
+    z-index:2;
+  }
+
+  .page {
+    position:relative;
+    z-index:5;
+    max-width:430px;
+    margin:0 auto;
+    padding:34px 20px 70px;
+    transition:opacity .5s ease;
+  }
+  .page.hidden {
+    opacity:0;
+    pointer-events:none;
+    position:fixed;
+    inset:0;
+  }
+
+  /* ===== ЭКРАН 1 ===== */
+  #cover {
+    min-height:100dvh;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    padding:32px 24px;
+  }
+
+  .cover-tag {
+    font-size:11px;
+    letter-spacing:.34em;
+    text-transform:uppercase;
+    color:rgba(244,239,232,.48);
+    margin-bottom:18px;
+  }
+
+  .cover-name {
+    font-family:'Lora', serif;
+    font-size:48px;
+    font-weight:500;
+    line-height:1.05;
+    color:#fbf6ef;
+    margin-bottom:8px;
+  }
+
+  .cover-hand {
+    font-family:'Caveat', cursive;
+    font-size:26px;
+    color:#e59278;
+    margin-bottom:40px;
+    transform:rotate(-1.5deg);
+  }
+
+  .open-btn {
+    background:#f4efe8;
+    color:#12100e;
+    border:none;
+    font-family:'Inter', sans-serif;
+    font-size:13px;
+    font-weight:600;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    padding:16px 34px;
+    border-radius:999px;
+    cursor:pointer;
+    box-shadow:0 10px 30px rgba(0,0,0,.45);
+    transition:transform .2s ease, background .2s ease;
+    touch-action:manipulation;
+  }
+  .open-btn:active, .open-btn:hover {
+    transform:translateY(-2px) scale(1.02);
+    background:#fffaf3;
+  }
+
+  .cover-note {
+    margin-top:22px;
+    font-size:12px;
+    color:rgba(244,239,232,.42);
+  }
+
+  /* ===== ЭКРАН 2 ===== */
+  #letter { padding-top:26px; }
+
+  .top-row {
+    display:flex;
+    align-items:baseline;
+    justify-content:space-between;
+    margin-bottom:18px;
+  }
+  .top-label {
+    font-size:10.5px;
+    letter-spacing:.26em;
+    text-transform:uppercase;
+    color:rgba(244,239,232,.45);
+  }
+  .top-date {
+    font-family:'Caveat', cursive;
+    font-size:20px;
+    color:#e59278;
+  }
+
+  .hello {
+    font-family:'Lora', serif;
+    font-size:30px;
+    font-weight:500;
+    line-height:1.15;
+    margin-bottom:12px;
+    color:#fbf6ef;
+  }
+
+  .sub {
+    font-size:14.5px;
+    line-height:1.6;
+    color:rgba(244,239,232,.78);
+    margin-bottom:24px;
+  }
+
+  /* ===== ПРОПУСК ===== */
+  .pass {
+    position:relative;
+    background:linear-gradient(135deg, #1e1a16 0%, #171411 100%);
+    border:1px solid rgba(244,239,232,.11);
+    border-radius:18px;
+    padding:20px 18px;
+    margin-bottom:22px;
+    box-shadow:0 16px 40px rgba(0,0,0,.45);
+    overflow:hidden;
+  }
+  .pass::before,
+  .pass::after {
+    content:'';
+    position:absolute;
+    width:22px; height:22px;
+    border-radius:50%;
+    background:#110f0d;
+    top:50%;
+    transform:translateY(-50%);
+    border:1px solid rgba(244,239,232,.11);
+  }
+  .pass::before { left:-12px; }
+  .pass::after  { right:-12px; }
+
+  .pass-head {
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    font-size:10px;
+    letter-spacing:.22em;
+    text-transform:uppercase;
+    color:rgba(244,239,232,.48);
+    margin-bottom:14px;
+  }
+  .pass-badge {
+    background:rgba(229,146,120,.16);
+    color:#eba187;
+    padding:4px 9px;
+    border-radius:999px;
+    font-weight:600;
+    letter-spacing:.12em;
+  }
+
+  .pass-names {
+    font-family:'Lora', serif;
+    font-size:25px;
+    font-weight:500;
+    color:#fffaf3;
+    margin-bottom:14px;
+  }
+  .pass-names span {
+    font-family:'Caveat', cursive;
+    font-size:26px;
+    color:#e59278;
+    padding:0 4px;
+  }
+
+  .pass-perks {
+    list-style:none;
+    border-top:1px dashed rgba(244,239,232,.16);
+    padding-top:12px;
+    margin-bottom:14px;
+  }
+  .pass-perks li {
+    font-size:13px;
+    line-height:1.5;
+    color:rgba(244,239,232,.82);
+    padding:3px 0;
+    display:flex;
+    gap:8px;
+  }
+  .pass-perks li b {
+    color:#e59278;
+    font-weight:600;
+  }
+
+  .pass-foot {
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-end;
+    border-top:1px dashed rgba(244,239,232,.16);
+    padding-top:12px;
+  }
+  .serial {
+    font-family:ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size:10.5px;
+    letter-spacing:.16em;
+    color:rgba(244,239,232,.46);
+  }
+  .barcode {
+    width:96px; height:26px;
+    background:repeating-linear-gradient(
+      90deg,
+      rgba(244,239,232,.75) 0 2px,
+      transparent 2px 4px,
+      rgba(244,239,232,.75) 4px 5px,
+      transparent 5px 8px,
+      rgba(244,239,232,.75) 8px 11px,
+      transparent 11px 13px
+    );
+    opacity:.7;
+  }
+
+  /* ===== КАРТОЧКИ ===== */
+  .cards {
+    display:flex;
+    flex-direction:column;
+    gap:20px;
+    margin-bottom:26px;
+  }
+
+  .sticky-card {
+    position:relative;
+    background:#1b1714;
+    border:1px solid rgba(244,239,232,.09);
+    border-radius:14px;
+    padding:20px 18px 16px;
+    box-shadow:0 12px 28px rgba(0,0,0,.38);
+    cursor:pointer;
+    transition:transform .25s ease, border-color .25s ease;
+    touch-action:manipulation;
+  }
+  .sticky-card:nth-child(1) { transform:rotate(-.7deg); }
+  .sticky-card:nth-child(2) { transform:rotate(.6deg); }
+  .sticky-card:nth-child(3) { transform:rotate(-.4deg); }
+  .sticky-card:active {
+    transform:scale(.985) rotate(0deg);
+    border-color:rgba(229,146,120,.45);
+  }
+
+  .sticky-card::before {
+    content:'';
+    position:absolute;
+    top:-9px; left:50%;
+    transform:translateX(-50%) rotate(-2deg);
+    width:74px; height:18px;
+    background:rgba(235,215,185,.16);
+    border-left:1px dashed rgba(255,255,255,.15);
+    border-right:1px dashed rgba(255,255,255,.15);
+    backdrop-filter:blur(2px);
+  }
+
+  .card-title {
+    font-family:'Caveat', cursive;
+    font-size:23px;
+    color:#e59278;
+    margin-bottom:10px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+  }
+  .card-title span {
+    font-family:'Inter', sans-serif;
+    font-size:10px;
+    letter-spacing:.16em;
+    text-transform:uppercase;
+    color:rgba(244,239,232,.35);
+  }
+
+  .card-body {
+    font-size:14.5px;
+    line-height:1.58;
+    color:rgba(244,239,232,.88);
+  }
+  .card-body p + p { margin-top:8px; }
+
+  .card-list {
+    list-style:none;
+  }
+  .card-list li {
+    position:relative;
+    padding-left:16px;
+    margin-bottom:7px;
+    font-size:14.5px;
+    line-height:1.52;
+    color:rgba(244,239,232,.88);
+  }
+  .card-list li:last-child { margin-bottom:0; }
+  .card-list li::before {
+    content:'—';
+    position:absolute;
+    left:0;
+    color:#e59278;
+  }
+
+  /* ===== КНОПКА ===== */
+  .tap-zone {
+    text-align:center;
+    margin:28px 0 10px;
+  }
+
+  .love-btn {
+    width:100%;
+    background:#261e19;
+    border:1px solid rgba(229,146,120,.45);
+    color:#fff7ef;
+    font-family:'Inter', sans-serif;
+    font-size:14px;
+    font-weight:500;
+    padding:17px 22px;
+    border-radius:16px;
+    cursor:pointer;
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    gap:10px;
+    transition:all .22s ease;
+    box-shadow:0 10px 26px rgba(0,0,0,.35);
+    touch-action:manipulation;
+  }
+  .love-btn:active, .love-btn:hover {
+    background:#33251e;
+    border-color:#e59278;
+    transform:translateY(-2px);
+  }
+
+  .tap-result {
+    margin-top:14px;
+    font-family:'Caveat', cursive;
+    font-size:25px;
+    color:#e59278;
+    min-height:32px;
+    opacity:0;
+    transform:translateY(6px);
+    transition:all .35s ease;
+  }
+  .tap-result.show {
+    opacity:1;
+    transform:translateY(0);
+  }
+
+  .counter {
+    margin-top:4px;
+    font-size:11px;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    color:rgba(244,239,232,.38);
+    min-height:16px;
+  }
+
+  /* ===== ПОДПИСЬ ===== */
+  .sign {
+    margin-top:30px;
+    text-align:right;
+    font-family:'Caveat', cursive;
+    font-size:29px;
+    line-height:1.15;
+    color:#fbf6ef;
+    transform:rotate(-1.2deg);
+  }
+
+  .fly-heart {
+    position:fixed;
+    z-index:30;
+    pointer-events:none;
+    font-size:18px;
+    animation:fly 2.2s ease-out forwards;
+  }
+  @keyframes fly {
+    0%   { opacity:0; transform:translateY(0) scale(.5) rotate(0deg); }
+    15%  { opacity:1; }
+    100% { opacity:0; transform:translateY(-62vh) scale(1.15) rotate(20deg); }
+  }
+</style>
+</head>
+<body>
+
+<canvas id="dust"></canvas>
+
+<!-- ЭКРАН 1 -->
+<section class="page" id="cover">
+  <div class="cover-tag">для Максима · от Егора</div>
+  <h1 class="cover-name">Максим</h1>
+  <div class="cover-hand">тут кое-что для тебя</div>
+  <button class="open-btn" id="openBtn">Открыть</button>
+  <div class="cover-note">нажми в любой момент</div>
+</section>
+
+<!-- ЭКРАН 2 -->
+<section class="page hidden" id="letter">
+
+  <div class="top-row">
+    <div class="top-label">С Новым Годом</div>
+    <div class="top-date">от Егора</div>
+  </div>
+
+  <h2 class="hello">Привет, Максим.</h2>
+  <p class="sub">
+    Без долгих речей. Собрал тут пару вещей, которые хочу сказать тебе на этот год.
+  </p>
+
+  <!-- ПРОПУСК -->
+  <div class="pass">
+    <div class="pass-head">
+      <span>Бессрочный пропуск</span>
+      <span class="pass-badge">2026+</span>
+    </div>
+
+    <div class="pass-names">
+      Егор <span>&</span> Максим
+    </div>
+
+    <ul class="pass-perks">
+      <li><b>01</b> обнимашки 24/7 без записи и очередей</li>
+      <li><b>02</b> право выбрать фильм на вечер</li>
+      <li><b>03</b> кофе и еда в постель — в любой день</li>
+      <li><b>04</b> плюс один на все планы и поездки</li>
+    </ul>
+
+    <div class="pass-foot">
+      <div class="serial">NO. 2026 · E+M</div>
+      <div class="barcode"></div>
+    </div>
+  </div>
+
+  <!-- КАРТОЧКИ -->
+  <div class="cards">
+
+    <div class="sticky-card">
+      <div class="card-title">за что я тебя люблю <span>01</span></div>
+      <div class="card-body">
+        <ul class="card-list">
+          <li>за твой смех, когда ты не пытаешься казаться серьёзным</li>
+          <li>за то, что с тобой можно молчать и не напрягаться</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="sticky-card">
+      <div class="card-title">на этот год <span>02</span></div>
+      <div class="card-body">
+        <ul class="card-list">
+          <li>больше нормальных вечеров вдвоём без спешки</li>
+          <li>чтобы твои цели выстрелили — а я рядом помогу, чем смогу</li>
+          <li>меньше тупых ссор</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="sticky-card">
+      <div class="card-title">если вдруг будет сложно <span>03</span></div>
+      <div class="card-body">
+        <p>
+          Просто напиши мне. Даже ночью. Даже по мелочи.
+          Я всегда на твоей стороне — и это не просто слова.
+        </p>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- КНОПКА -->
+  <div class="tap-zone">
+    <button class="love-btn" id="loveBtn">
+      <span>❤️</span> нажми, если ты мой
+    </button>
+    <div class="tap-result" id="tapResult">я так и знал. люблю тебя, Максим</div>
+    <div class="counter" id="counter"></div>
+  </div>
+
+  <!-- ПОДПИСЬ -->
+  <div class="sign">
+    — Егор
+  </div>
+
+</section>
+
+<script>
+/* ===== пылинки на фоне ===== */
+const canvas = document.getElementById('dust');
+const ctx = canvas.getContext('2d');
+let dots = [];
+
+function resize() {
+  const dpr = Math.min(devicePixelRatio || 1, 2);
+  canvas.width = innerWidth * dpr;
+  canvas.height = innerHeight * dpr;
+  canvas.style.width = innerWidth + 'px';
+  canvas.style.height = innerHeight + 'px';
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+}
+
+function initDots() {
+  resize();
+  dots = [];
+  const count = Math.min(32, Math.floor(innerWidth / 16));
+  for (let i = 0; i < count; i++) {
+    dots.push({
+      x: Math.random() * innerWidth,
+      y: Math.random() * innerHeight,
+      r: Math.random() * 1.25 + 0.4,
+      vy: Math.random() * 0.12 + 0.04,
+      vx: (Math.random() - 0.5) * 0.08,
+      a: Math.random() * 0.28 + 0.1
+    });
+  }
+}
+
+function draw() {
+  ctx.clearRect(0, 0, innerWidth, innerHeight);
+  for (const d of dots) {
+    ctx.beginPath();
+    ctx.fillStyle = `rgba(255,218,185,${d.a})`;
+    ctx.arc(d.x, d.y, d.r, 0, Math.PI * 2);
+    ctx.fill();
+
+    d.y -= d.vy;
+    d.x += d.vx;
+    if (d.y < -5) { d.y = innerHeight + 5; d.x = Math.random() * innerWidth; }
+  }
+  requestAnimationFrame(draw);
+}
+
+addEventListener('resize', initDots);
+initDots();
+draw();
+
+/* ===== открытие ===== */
+const cover = document.getElementById('cover');
+const letter = document.getElementById('letter');
+const openBtn = document.getElementById('openBtn');
+
+openBtn.addEventListener('click', () => {
+  cover.classList.add('hidden');
+  setTimeout(() => {
+    letter.classList.remove('hidden');
+    scrollTo(0, 0);
+  }, 280);
+  setTimeout(() => { cover.style.display = 'none'; }, 650);
+});
+
+/* ===== кнопка «ты мой» ===== */
+const loveBtn = document.getElementById('loveBtn');
+const tapResult = document.getElementById('tapResult');
+const counter = document.getElementById('counter');
+let taps = 0;
+
+loveBtn.addEventListener('click', (e) => {
+  taps++;
+  tapResult.classList.add('show');
+  counter.textContent = 'нажато ' + taps + ' раз' + (taps > 1 ? ' — и всё равно да' : '');
+
+  const rect = e.currentTarget.getBoundingClientRect();
+  const symbols = ['❤️', '🤍', '✨', '💗', '🔥'];
+  for (let i = 0; i < 7; i++) {
+    const el = document.createElement('div');
+    el.className = 'fly-heart';
+    el.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+    el.style.left = (rect.left + Math.random() * rect.width) + 'px';
+    el.style.top = rect.top + 'px';
+    el.style.animationDelay = (i * 0.05) + 's';
+    document.body.appendChild(el);
+    setTimeout(() => el.remove(), 2400);
+  }
+});
+</script>
+
+</body>
+</html>
